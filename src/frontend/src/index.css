@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font Declarations */
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GeistMono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep navy dark theme - base surfaces */
+    --background: 0.138 0.025 243;
+    --foreground: 0.932 0.02 248;
+
+    /* Card surfaces */
+    --card: 0.152 0.03 243;
+    --card-foreground: 0.932 0.02 248;
+
+    /* Popovers */
+    --popover: 0.165 0.032 243;
+    --popover-foreground: 0.932 0.02 248;
+
+    /* Primary CTA - light gray fill */
+    --primary: 0.912 0.01 248;
+    --primary-foreground: 0.138 0.025 243;
+
+    /* Secondary */
+    --secondary: 0.22 0.04 243;
+    --secondary-foreground: 0.932 0.02 248;
+
+    /* Muted */
+    --muted: 0.22 0.04 243;
+    --muted-foreground: 0.68 0.025 248;
+
+    /* Accent - electric blue */
+    --accent: 0.62 0.14 265;
+    --accent-foreground: 0.98 0.005 248;
+
+    /* Destructive - reset red */
+    --destructive: 0.58 0.19 25;
+    --destructive-foreground: 0.98 0.005 248;
+
+    /* Borders */
+    --border: 0.26 0.04 243;
+    --input: 0.26 0.04 243;
+    --ring: 0.62 0.14 265;
+
+    /* Charts */
+    --chart-1: 0.62 0.14 265;
+    --chart-2: 0.72 0.155 148;
+    --chart-3: 0.72 0.155 50;
+    --chart-4: 0.65 0.18 25;
+    --chart-5: 0.62 0.14 265;
+
+    /* Custom semantic tokens */
+    --navy-bg: 0.138 0.025 243;
+    --navy-card: 0.152 0.03 243;
+    --navy-border: 0.26 0.04 243;
+    --text-primary: 0.932 0.02 248;
+    --text-secondary: 0.68 0.025 248;
+    --electric-blue: 0.62 0.14 265;
+    --success-green: 0.72 0.155 148;
+    --warning-amber: 0.75 0.14 65;
+    --danger-red: 0.58 0.19 25;
+
+    /* Sidebar */
+    --sidebar: 0.152 0.03 243;
+    --sidebar-foreground: 0.932 0.02 248;
+    --sidebar-primary: 0.62 0.14 265;
+    --sidebar-primary-foreground: 0.98 0.005 248;
+    --sidebar-accent: 0.22 0.04 243;
+    --sidebar-accent-foreground: 0.932 0.02 248;
+    --sidebar-border: 0.26 0.04 243;
+    --sidebar-ring: 0.62 0.14 265;
+  }
+
+  .dark {
+    --background: 0.138 0.025 243;
+    --foreground: 0.932 0.02 248;
+    --card: 0.152 0.03 243;
+    --card-foreground: 0.932 0.02 248;
+    --popover: 0.165 0.032 243;
+    --popover-foreground: 0.932 0.02 248;
+    --primary: 0.912 0.01 248;
+    --primary-foreground: 0.138 0.025 243;
+    --secondary: 0.22 0.04 243;
+    --secondary-foreground: 0.932 0.02 248;
+    --muted: 0.22 0.04 243;
+    --muted-foreground: 0.68 0.025 248;
+    --accent: 0.62 0.14 265;
+    --accent-foreground: 0.98 0.005 248;
+    --destructive: 0.58 0.19 25;
+    --destructive-foreground: 0.98 0.005 248;
+    --border: 0.26 0.04 243;
+    --input: 0.26 0.04 243;
+    --ring: 0.62 0.14 265;
+    --chart-1: 0.62 0.14 265;
+    --chart-2: 0.72 0.155 148;
+    --chart-3: 0.72 0.155 50;
+    --chart-4: 0.65 0.18 25;
+    --chart-5: 0.62 0.14 265;
+    --sidebar: 0.152 0.03 243;
+    --sidebar-foreground: 0.932 0.02 248;
+    --sidebar-primary: 0.62 0.14 265;
+    --sidebar-primary-foreground: 0.98 0.005 248;
+    --sidebar-accent: 0.22 0.04 243;
+    --sidebar-accent-foreground: 0.932 0.02 248;
+    --sidebar-border: 0.26 0.04 243;
+    --sidebar-ring: 0.62 0.14 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background: linear-gradient(
+      135deg,
+      oklch(0.138 0.025 243) 0%,
+      oklch(0.148 0.03 243) 100%
+    );
+    min-height: 100vh;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.138 0.025 243);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.26 0.04 243);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.35 0.05 265);
+}

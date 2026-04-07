@@ -1,0 +1,104 @@
+name: EmailTriageEnv
+version: "1.0.0"
+description: >
+  A real-world email triage environment where an AI agent classifies urgency,
+  routes emails to departments, writes summaries, and composes draft replies.
+  Simulates a realistic corporate inbox with 10 diverse, professionally realistic emails.
+
+tags:
+  - openenv
+  - email-triage
+  - nlp
+  - classification
+  - routing
+  - text-generation
+
+tasks:
+  - id: classify_urgency
+    name: Classify Email Urgency
+    difficulty: easy
+    description: Assign an urgency label (critical/high/medium/low/spam) to each email.
+    max_steps: 10
+    reward_range: [-0.5, 1.0]
+    scoring_weights:
+      urgency: 1.0
+
+  - id: route_and_summarize
+    name: Route & Summarize Email
+    difficulty: medium
+    description: Classify urgency, route to department, and write a one-sentence summary.
+    max_steps: 10
+    reward_range: [-0.5, 1.0]
+    scoring_weights:
+      urgency: 0.3
+      department: 0.4
+      summary: 0.3
+
+  - id: full_triage
+    name: Full Email Triage Pipeline
+    difficulty: hard
+    description: Complete pipeline — urgency + routing + summary + professional draft reply.
+    max_steps: 10
+    reward_range: [-0.5, 1.0]
+    scoring_weights:
+      urgency: 0.20
+      department: 0.25
+      summary: 0.25
+      reply: 0.30
+
+observation_space:
+  type: object
+  fields:
+    task_id: string
+    task_description: string
+    step: integer
+    max_steps: integer
+    email:
+      email_id: string
+      sender: string
+      subject: string
+      body: string
+      timestamp: string
+      thread_id: string | null
+      attachments: list[string]
+    inbox_remaining: integer
+    cumulative_reward: float
+    info: object
+
+action_space:
+  type: object
+  fields:
+    urgency: enum[critical, high, medium, low, spam] | null
+    department: enum[sales, support, billing, legal, hr, engineering, marketing, other] | null
+    summary: string | null
+    reply: string | null
+    skip: boolean
+    metadata: object
+
+reward:
+  type: object
+  range: [-0.5, 1.0]
+  partial_credit: true
+  fields:
+    total: float
+    urgency_score: float
+    routing_score: float
+    summary_score: float
+    reply_score: float
+    penalty: float
+    breakdown: object
+
+baseline:
+  model: gpt-4o-mini
+  seed: 42
+  scores:
+    classify_urgency: 0.84
+    route_and_summarize: 0.71
+    full_triage: 0.58
+    overall: 0.71
+
+setup:
+  python: ">=3.10"
+  install: pip install -r requirements.txt
+  run: uvicorn email_triage_env.server:app --host 0.0.0.0 --port 7860
+  validate: openenv validate openenv.yaml
